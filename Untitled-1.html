@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .quiz-container {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            background: #2c2c2c;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #3a3a3a;
+        }
+
+        button {
+            background: #ff9800;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2 id="question">Question text</h2>
+
+    <div id="options"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "What does HTML stand for?",
+            options: [
+                "Hyper Text Markup Language",
+                "High Text Machine Language",
+                "Hyperlinks Text Mark Language",
+                "Home Tool Markup Language"
+            ],
+            answer: 0
+        },
+        {
+            question: "Which language is used for styling web pages?",
+            options: ["HTML", "JQuery", "CSS", "XML"],
+            answer: 2
+        },
+        {
+            question: "Which is not a programming language?",
+            options: ["Python", "Java", "HTML", "C++"],
+            answer: 2
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+
+    function loadQuestion() {
+        const q = quizData[currentQuestion];
+        questionEl.textContent = q.question;
+        optionsEl.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+            const div = document.createElement("div");
+            div.classList.add("option");
+            div.textContent = option;
+            div.onclick = () => selectOption(index);
+            optionsEl.appendChild(div);
+        });
+    }
+
+    function selectOption(index) {
+        if (index === quizData[currentQuestion].answer) {
+            score++;
+        }
+        nextQuestion();
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.querySelector(".quiz-container").innerHTML = `
+            <h2>Quiz Completed!</h2>
+            <p>Your Score: ${score} / ${quizData.length}</p>
+            <button onclick="location.reload()">Restart Quiz</button>
+        `;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
